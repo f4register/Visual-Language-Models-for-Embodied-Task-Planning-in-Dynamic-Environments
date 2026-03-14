@@ -1,0 +1,16 @@
+# Interactive human-in-the-loop demo configuration
+model:
+  encoder_checkpoint: "./checkpoints/taco_encoder.pth"
+  planner_checkpoint: "./checkpoints/vlm_planner"
+  llm_name: "meta-llama/Llama-3-8B"
+  vision_name: "openai/clip-vit-large-patch14"
+
+simulator:
+  env: "behavior"
+  scene: "kitchen"
+  task: "make_coffee"
+
+feedback:
+  confidence_threshold: 0.7
+  modalities: ["language", "visual", "demonstration"]
+  gui: true  # launch GUI for human interaction

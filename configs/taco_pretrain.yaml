@@ -1,0 +1,24 @@
+# TACO pre-training final configuration (matches paper)
+model:
+  encoder: "resnet50"
+  latent_dim: 128
+  temperature: 0.07
+  temporal_k: 3          # time gap for positive pairs
+  num_negatives: 10      # negatives per anchor
+
+data:
+  data_dir: "./data/processed/behavior/train.hdf5"
+  batch_size: 64
+  num_workers: 8
+
+train:
+  epochs: 50
+  lr: 0.001
+  weight_decay: 1e-5
+  scheduler_step: 30
+  scheduler_gamma: 0.1
+  log_dir: "./logs/taco_pretrain"
+  checkpoint_dir: "./checkpoints/taco_pretrain"
+  save_interval: 5
+
+seed: 42

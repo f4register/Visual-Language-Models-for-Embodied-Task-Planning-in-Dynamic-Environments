@@ -1,0 +1,23 @@
+# Evaluation configuration for reproducing paper results
+model:
+  encoder_checkpoint: "./checkpoints/taco_pretrain/taco_encoder_final.pth"
+  planner_checkpoint: "./checkpoints/vlm_planner/best"
+  llm_name: "meta-llama/Llama-3-8B"
+  vision_name: "openai/clip-vit-large-patch14"
+  lora_rank: 16
+  load_in_8bit: true
+  forward_model_checkpoint: "./checkpoints/forward_model/best.pth"   # optional
+
+data:
+  data_path: "./data/processed/behavior/test.hdf5"
+  batch_size: 16
+  num_workers: 4
+  trace_history_len: 5
+
+simulator:
+  env: "behavior"
+  scene: "kitchen"
+  task: "make_coffee"
+
+eval:
+  output_file: "./results/eval_results.json"

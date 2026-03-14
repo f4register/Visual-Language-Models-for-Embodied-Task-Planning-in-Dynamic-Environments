@@ -1,0 +1,33 @@
+# VLM fine-tuning final configuration
+model:
+  encoder_checkpoint: "./checkpoints/taco_pretrain/taco_encoder_final.pth"
+  llm_name: "meta-llama/Llama-3-8B"
+  vision_name: "openai/clip-vit-large-patch14"
+  lora_rank: 16
+  load_in_8bit: true
+  vision_feature_dim: 1024
+  llm_hidden_size: 4096
+
+data:
+  train_path: "./data/processed/behavior/train.hdf5"
+  val_path: "./data/processed/behavior/val.hdf5"
+  batch_size: 8
+  num_workers: 4
+  trace_history_len: 5
+  trace_color: [0, 255, 0]   # green
+
+train:
+  epochs: 10
+  lr: 1e-4
+  weight_decay: 0.0
+  warmup_steps: 100
+  log_dir: "./logs/vlm_finetune"
+  checkpoint_dir: "./checkpoints/vlm_planner"
+  save_interval: 1
+  use_human_feedback: true
+  feedback_prob: 0.2    # simulate feedback for 20% of batches
+
+eval:
+  val_metrics: ["loss", "bleu", "subgoal_acc"]   # logged during training
+
+seed: 42
